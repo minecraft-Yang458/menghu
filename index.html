@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业革命：新纪元 - 门户网站</title>
+    <style>
+        :root {
+            --ms-blue: #0078d4;
+            --ms-dark-blue: #005a9e;
+            --ms-light-gray: #f3f2f1;
+            --ms-gray: #8a8886;
+            --ms-dark-gray: #323130;
+            --ms-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', SegoeUI, 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            color: var(--ms-dark-gray);
+            background-color: var(--ms-white);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏样式 */
+        header {
+            background-color: var(--ms-white);
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 52px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--ms-dark-gray);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ms-dark-gray);
+            font-weight: 400;
+            font-size: 15px;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--ms-blue);
+        }
+
+        .nav-links a:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--ms-blue);
+        }
+
+        /* 汉堡菜单按钮 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--ms-dark-gray);
+            transition: all 0.3s ease;
+        }
+
+        /* 移动端导航栏样式 */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 52px;
+                left: 0;
+                width: 100%;
+                background-color: var(--ms-white);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                pointer-events: none;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+
+        /* 英雄区域 */
+        .hero {
+            background-color: var(--ms-light-gray);
+            padding: 80px 0;
+            text-align: center;
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--ms-dark-gray);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--ms-gray);
+        }
+
+        /* 功能卡片区域 */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--ms-white);
+            border-radius: 4px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--ms-dark-gray);
+        }
+
+        .feature-card p {
+            color: var(--ms-gray);
+            margin-bottom: 20px;
+        }
+
+        .feature-link {
+            display: inline-block;
+            color: var(--ms-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .feature-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: var(--ms-light-gray);
+            padding: 40px 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 24px;
+        }
+
+        .footer-column h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--ms-gray);
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--ms-blue);
+            text-decoration: underline;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #ddd;
+            color: var(--ms-gray);
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="https://gygmxjy.dpdns.org" class="logo">工业革命：新纪元</a>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="https://gygmxjy.dpdns.org">门户首页</a></li>
+                    <li><a href="https://www.gygmxjy.dpdns.org">官方网站</a></li>
+                    <li><a href="https://status.gygmxjy.dpdns.org">服务状态</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1>工业革命：新纪元</h1>
+            <p>一个精心设计的 Minecraft 科技整合包，带您体验从蒸汽时代到信息时代的完整工业演进历程。</p>
+        </div>
+    </section>
+
+    <!-- 功能卡片区域 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">项目入口</h2>
+            <div class="feature-grid">
+                <a href="https://www.gygmxjy.dpdns.org" class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3>官方网站</h3>
+                    <p>访问《工业革命：新纪元》的官方网站，了解项目详情、下载整合包、查看文档和更新日志。</p>
+                    <span class="feature-link">进入官网 →</span>
+                </a>
+                <a href="https://status.gygmxjy.dpdns.org" class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>服务状态监控</h3>
+                    <p>查看项目相关服务的实时状态，包括网站、更新服务和资源服务的可用性。</p>
+                    <span class="feature-link">查看状态 →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>项目资源</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.gygmxjy.dpdns.org#download">下载整合包</a></li>
+                        <li><a href="https://www.gygmxjy.dpdns.org#docs">项目文档</a></li>
+                        <li><a href="https://www.gygmxjy.dpdns.org#changelog">更新日志</a></li>
+                        <li><a href="https://www.gygmxjy.dpdns.org#faq">常见问题</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>服务状态</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://status.gygmxjy.dpdns.org">服务状态监控</a></li>
+                        <li><a href="https://status.gygmxjy.dpdns.org#main">主域名状态</a></li>
+                        <li><a href="https://status.gygmxjy.dpdns.org#www">官网状态</a></li>
+                        <li><a href="https://status.gygmxjy.dpdns.org#update">更新服务状态</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>社区</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://qun.qq.com/universal-share/share?ac=1&authKey=czSe%2B7yp7Swn0H1%2F6y74urzwbp5zO7THdiaNDqd7%2BjCnsNV%2FLm4d7oI0ITt%2Bc9%2BU&busi_data=eyJncm91cENvZGUiOiIxMDYzMTQ4NTM0IiwidG9rZW4iOiJnY3MycEUyUjVaeG44c0piclVrdUE0b0N1Z3JWZ2ViRkFKUnAxbmJWVm9XRGgxcjZEYjVvcWhkc005UzVyTmFpIiwidWluIjoiMzY2NDU5NzQ3NiJ9&data=m4_vjZhYiv4Gy_xeh2bEiTCXnEWY1cLLZ7zVGRl1SjjhlX2vs4JCxLTdC8PmnBdEi2S7u6t_JLeoCpAoyqXHDw&svctype=4&tempid=h5_group_info">官方QQ群</a></li>
+                        <li><a href="https://b23.tv/9ysOlHc">Bilibili频道</a></li>
+                        <li><a href="https://github.com/minecraft-Yang458/GongYieGeiMing">GitHub仓库</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>关于项目</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.gygmxjy.dpdns.org#about">项目介绍</a></li>
+                        <li><a href="https://www.gygmxjy.dpdns.org#team">开发团队</a></li>
+                        <li><a href="https://www.gygmxjy.dpdns.org#support">支持我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 工业革命：新纪元 项目组。保留所有权利。
+            </div>
+        </div>
+    </footer>
+
+    <!-- 导航栏JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (!hamburger || !navLinks) {
+                console.warn('导航栏元素未找到');
+                return;
+            }
+            
+            // 切换移动端菜单
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            // 点击导航链接后关闭移动端菜单
+            const navItems = navLinks.querySelectorAll('a');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // 点击页面其他区域关闭移动端菜单
+            document.addEventListener('click', function(event) {
+                const isClickInsideNav = navLinks.contains(event.target) || hamburger.contains(event.target);
+                
+                if (!isClickInsideNav && navLinks.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+            
+            // 窗口大小改变时重置菜单状态
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
